@@ -1,24 +1,27 @@
 {
-    // B1_02 软件环境部署 → "机智罗的仓库" 标签页
+    // ── 通用链接 ──
     "repo_jzl":       "https://pan.quark.cn/s/45cb6646134e",
-
-    // B0 本地全局设置 → "获取便携版包" 按钮
     "repo_portable":  "https://pan.quark.cn/s/3d212a90e4bc",
-
-    // C0 工作流管理 → "下载高质量工作流" 按钮
     "repo_workflows": "https://pan.quark.cn/s/c8fbfa9b0717",
-
-    // C0 工作流管理 → "前往夸克下载模型" 按钮
     "repo_models_quark": "https://pan.quark.cn/s/d5531e58e286",
-
-    // C0 工作流管理 → "前往百度下载模型" 按钮
     "repo_models_baidu": "",
-
     "xb_toolbox_version": "0.11.10",
 
-    "remote_version": "AMD1.0.30",
-    
-    "version_video": "https://www.bilibili.com/video/BV1jMny6MEtE",
+    // ── 版本嗅探：各发行版只认自己那一行 ──
+    "remote_version":        "AMD1.0.30",   // 兜底（没写后缀键的版本会用它）
+    "remote_version_amd":    "AMD1.0.30",
+    "remote_version_nvidia": "Nvidia1.0.30",
+    "remote_version_intel":  "Intel1.0.30",
+    "remote_version_linux":  "AMD beta 0.0.5",   // 预留，Linux 版暂未接入检测
 
-    "Download": "https://pan.quark.cn/s/9dd130738333"
+    // ── 每个版本可各自指定教程视频 / 下载地址（不写就回退上面的通用值） ──
+    "version_video": "https://www.bilibili.com/video/BV1jMny6MEtE",
+    "version_video_amd":    "",
+    "version_video_nvidia": "",
+    "version_video_intel":  "",
+
+    "Download": "https://pan.quark.cn/s/9dd130738333",
+    "download_url_amd":    "",
+    "download_url_nvidia": "",
+    "download_url_intel":  ""
 }
