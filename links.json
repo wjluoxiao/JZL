@@ -1,27 +1,79 @@
 {
-    // ── 通用链接 ──
+    // ══════════════════════════════════════════════════════════════
+    //  机智启动器 · 远程链接配置（links.json）
+    //  作用：改这里的链接/版本号即可生效，不需要重新打包软件
+    //  位置：wjluoxiao/JZL 仓库 main 分支根目录
+    //  格式：支持 // 注释、/* */ 注释、尾随逗号（JSONC）
+    //  生效：软件启动时拉取，另有本地缓存，联网失败时用上次缓存
+    // ══════════════════════════════════════════════════════════════
+
+    // ─────────────────── 一、通用链接（四个发行版共用） ───────────────────
+
+    // 【机智罗的仓库】B1「软件环境部署」页 → 「机智罗的仓库」标签页 → 点击打开
+    // 放你的网盘链接（ROCm 预编译包 / 驱动 / 离线依赖等），AMD 版最常用
     "repo_jzl":       "https://pan.quark.cn/s/45cb6646134e",
+
+    // 【备用整合包下载】目前前端「获取增肥版便携包」按钮已移除，
+    // 此链接只在版本更新弹窗里作为「⬇️ 下载新版」的兜底地址（见下方 Download）
     "repo_portable":  "https://pan.quark.cn/s/3d212a90e4bc",
+
+    // 【下载机智罗的工作流】C0「模型与工作流」页 → 「🌐 下载机智罗的工作流」按钮
+    // 放你精选的工作流合集网盘
     "repo_workflows": "https://pan.quark.cn/s/c8fbfa9b0717",
+
+    // 【夸克网盘下载模型】C0「模型与工作流」页 → 「🌐 前往夸克网盘下载模型」按钮
+    // 放整合包配套模型（checkpoint / LoRA / VAE 等）的夸克网盘
     "repo_models_quark": "https://pan.quark.cn/s/d5531e58e286",
+
+    // 【百度网盘下载模型】对应「🌐 前往百度网盘下载模型」按钮
+    // ⚠️ 预留位：该按钮当前点击只弹「正在完善…」，填了也不会跳转
     "repo_models_baidu": "",
+
+    // 【小白工具箱版本号】启动时与本地 XB_ToolBox 版本比对
+    // 本地版本 < 此版本 → 弹「🧰 小白工具箱更新提醒」；≥ 则不提醒
+    // 只比对数字，可写 "0.11.10" 或 "v0.11.10"
     "xb_toolbox_version": "0.11.10",
 
-    // ── 版本嗅探：各发行版只认自己那一行 ──
-    "remote_version":        "AMD1.0.30",   // 兜底（没写后缀键的版本会用它）
-    "remote_version_amd":    "AMD1.0.30",
-    "remote_version_nvidia": "Nvidia1.0.30",
-    "remote_version_intel":  "Intel1.0.30",
-    "remote_version_linux":  "AMD beta 0.0.5",   // 预留，Linux 版暂未接入检测
+    // ─────────────────── 二、软件版本嗅探（核心） ───────────────────
+    // 规则：当前版本 ≥ 服务器版本 → 静默不提醒
+    //       当前版本 <  服务器版本 → 弹窗「📺 查看教程 / ⬇️ 下载新版」
+    // 只比较数字部分（1.0.30），品牌前缀 AMD/Nvidia/Intel 不参与比较
+    // 各发行版自动读取自己那一行，互不干扰
 
-    // ── 每个版本可各自指定教程视频 / 下载地址（不写就回退上面的通用值） ──
+    // 兜底版本号：某发行版没写专属键时使用它（建议填最新、覆盖面最广的那版）
+    "remote_version":        "AMD1.0.30",
+
+    // AMD 显卡版（程序内版本号以 AMD 开头时读取）
+    "remote_version_amd":    "AMD1.0.30",
+
+    // NVIDIA 显卡版（程序内版本号以 Nvidia 开头时读取）
+    "remote_version_nvidia": "Nvidia1.0.30",
+
+    // Intel 显卡版（程序内版本号以 Intel 开头时读取）
+    "remote_version_intel":  "Intel1.0.30",
+
+    // Linux 版（程序运行在 Linux 上时读取；Linux 版暂未接入此逻辑，预留）
+    "remote_version_linux":  "AMD beta 0.0.5",
+
+    // ─────────────────── 三、更新弹窗里的两个按钮 ───────────────────
+
+    // 【📺 查看教程】版本介绍 / 更新说明视频（B站完整链接或 BV 号）
+    // 通用兜底值，某发行版没写专属键时用它
     "version_video": "https://www.bilibili.com/video/BV1jMny6MEtE",
+
+    // 各发行版专属教程视频（留空 = 回退上面的通用 version_video）
     "version_video_amd":    "",
     "version_video_nvidia": "",
     "version_video_intel":  "",
+    "version_video_linux":  "",
 
+    // 【⬇️ 下载新版】新包下载地址（网盘 / 安装包直链）
+    // 注意键名首字母大写 Download，历史遗留，请勿改名
     "Download": "https://pan.quark.cn/s/9dd130738333",
+
+    // 各发行版专属下载地址（留空 = 先回退 Download，再回退 repo_portable）
     "download_url_amd":    "",
     "download_url_nvidia": "",
-    "download_url_intel":  ""
+    "download_url_intel":  "",
+    "download_url_linux":  ""
 }
