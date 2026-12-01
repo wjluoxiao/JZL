@@ -41,16 +41,16 @@
     // 各发行版自动读取自己那一行，互不干扰
 
     // 兜底版本号：某发行版没写专属键时使用它（建议填最新、覆盖面最广的那版）
-    "remote_version":        "AMD1.0.30",
+    "remote_version":        "AMD1.0.50",
 
     // AMD 显卡版（程序内版本号以 AMD 开头时读取）
-    "remote_version_amd":    "AMD1.0.30",
+    "remote_version_amd":    "AMD1.0.50",
 
     // NVIDIA 显卡版（程序内版本号以 Nvidia 开头时读取）
-    "remote_version_nvidia": "Nvidia1.0.30",
+    "remote_version_nvidia": "Nvidia1.0.50",
 
     // Intel 显卡版（程序内版本号以 Intel 开头时读取）
-    "remote_version_intel":  "Intel1.0.30",
+    "remote_version_intel":  "Intel1.0.50",
 
     // Linux 版（程序运行在 Linux 上时读取；Linux 版暂未接入此逻辑，预留）
     "remote_version_linux":  "AMD beta 0.0.5",
